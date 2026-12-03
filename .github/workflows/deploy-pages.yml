@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "admin.html"
+      - "admin.js"
       - "styles.css"
       - "app.js"
       - "manifest.webmanifest"
@@ -32,7 +34,7 @@ jobs:
       - name: Prepare static website
         run: |
           mkdir -p _site/assets _site/catalog
-          cp index.html styles.css app.js manifest.webmanifest sw.js _site/
+          cp index.html admin.html styles.css app.js admin.js manifest.webmanifest sw.js _site/
           cp assets/icon.svg _site/assets/
           cp catalog/apps.json _site/catalog/
           touch _site/.nojekyll
