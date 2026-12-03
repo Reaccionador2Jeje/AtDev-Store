@@ -10,6 +10,9 @@ Official open-source application and game store for AtDev projects and independe
 - Publisher CLI for catalog metadata validation
 - JSON Schema for catalog structure
 - GitHub Actions validation on catalog changes and pull requests
+- SQLite-backed AtDev Store Hub API with authenticated metadata administration
+- Optional storefront integration with the Hub API and automatic static-catalog fallback
+- Automated Hub API tests
 - Contribution guide for community listings
 
 ## Run locally
@@ -28,7 +31,7 @@ Requires Python 3.10 or newer; no third-party dependencies:
 python3 publisher/atdev_store_publish.py --sha256
 ```
 
-See [Publisher documentation](publisher/README.md) and [contribution guide](CONTRIBUTING.md).
+See [Publisher documentation](publisher/README.md), [Hub API documentation](hub/README.md), and [contribution guide](CONTRIBUTING.md).
 
 ## Catalog format
 
@@ -38,14 +41,14 @@ Edit `catalog/apps.json` using schema version 1. Each app requires a unique lowe
 
 1. Web catalog and PWA client
 2. Publisher metadata and automated validation
-3. AtDev Store Hub API and catalog moderation
+3. AtDev Store Hub API and catalog moderation (initial metadata API implemented)
 4. Signed catalog, publisher identity, and package integrity verification
 5. Native Linux and Android clients
 6. Windows client and repository integration
 
 ## Security
 
-The current catalog is metadata and links to project release pages. AtDev Store does not execute installers, upload packages, verify publisher identity, or claim package signatures are valid yet. Treat downloaded files as untrusted until their origin and integrity are independently verified.
+The current catalog is metadata and links to project release pages. The Hub stores listing metadata only; it does not execute installers, host package files, verify publisher identity, or claim package signatures are valid yet. Treat downloaded files as untrusted until their origin and integrity are independently verified.
 
 ## License
 
