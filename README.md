@@ -17,6 +17,8 @@ The public storefront is deployed automatically with GitHub Pages: https://reacc
 - JSON Schema for catalog structure
 - GitHub Actions validation on catalog changes and pull requests
 - SQLite-backed AtDev Store Hub API with authenticated metadata administration
+- Git Admin web panel for catalog CRUD and direct GitHub commits (fine-grained token held in memory only)
+- NEXORA OS catalog entry with NEXORA Runtime and NPK development components
 - Optional storefront integration with the Hub API and automatic static-catalog fallback
 - Automated Hub API tests
 - Contribution guide for community listings
@@ -37,7 +39,7 @@ Requires Python 3.10 or newer; no third-party dependencies:
 python3 publisher/atdev_store_publish.py --sha256
 ```
 
-See [Publisher documentation](publisher/README.md), [Hub API documentation](hub/README.md), [Android app documentation](android/README.md), and [contribution guide](CONTRIBUTING.md).
+Open `admin.html` on the deployed site to manage catalog entries. Create a GitHub fine-grained token restricted to this repository with `Contents: Read and write`; the panel never stores the token. See [Publisher documentation](publisher/README.md), [Hub API documentation](hub/README.md), [Android app documentation](android/README.md), and [contribution guide](CONTRIBUTING.md).
 
 ## Catalog format
 
