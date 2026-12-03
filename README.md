@@ -5,6 +5,8 @@ Official open-source application and game store for AtDev projects and independe
 ## Current implementation
 
 - Responsive web storefront with search, category filters, and application details
+- Native Android app with AtDev Accounts OIDC sign-in (PKCE)
+- Automated Android debug APK builds through GitHub Actions
 - JSON catalog at `catalog/apps.json`
 - Installable PWA with an offline application shell
 - Publisher CLI for catalog metadata validation
@@ -31,7 +33,7 @@ Requires Python 3.10 or newer; no third-party dependencies:
 python3 publisher/atdev_store_publish.py --sha256
 ```
 
-See [Publisher documentation](publisher/README.md), [Hub API documentation](hub/README.md), and [contribution guide](CONTRIBUTING.md).
+See [Publisher documentation](publisher/README.md), [Hub API documentation](hub/README.md), [Android app documentation](android/README.md), and [contribution guide](CONTRIBUTING.md).
 
 ## Catalog format
 
@@ -43,7 +45,7 @@ Edit `catalog/apps.json` using schema version 1. Each app requires a unique lowe
 2. Publisher metadata and automated validation
 3. AtDev Store Hub API and catalog moderation (initial metadata API implemented)
 4. Signed catalog, publisher identity, and package integrity verification
-5. Native Linux and Android clients
+5. Native Linux client and Android app (initial Android client implemented)
 6. Windows client and repository integration
 
 ## Security
