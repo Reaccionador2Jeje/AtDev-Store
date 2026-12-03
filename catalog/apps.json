@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-03",
+  "apps": [
+    {"id":"nelroot","name":"NELRoot","description":"Runtime Linux rootless e independiente para dispositivos Android y Linux.","category":"system","platforms":["Android","Linux"],"publisher":"AtDev","repository":"https://github.com/Reaccionador2Jeje/NELRoot","releases":"https://github.com/Reaccionador2Jeje/NELRoot/releases","iconText":"N","color":"#173b45","iconColor":"#72dfd1"},
+    {"id":"joynexa","name":"Joynexa","description":"Ecosistema multiplataforma de aplicaciones, herramientas y experiencias.","category":"productivity","platforms":["Windows","Linux","Android"],"publisher":"AtDev","repository":"https://github.com/Reaccionador2Jeje/Joynexa","releases":"https://github.com/Reaccionador2Jeje/Joynexa/releases","iconText":"J","color":"#1c3454","iconColor":"#83bdff"},
+    {"id":"memingo","name":"Memingo","description":"Proyecto de memes y creatividad con herramientas para crear y compartir contenido.","category":"multimedia","platforms":["Android","Web"],"publisher":"AtDev","repository":"https://github.com/Reaccionador2Jeje/Memingo","releases":"https://github.com/Reaccionador2Jeje/Memingo/releases","iconText":"M","color":"#45301d","iconColor":"#ffc77b"},
+    {"id":"qorvex","name":"QORVEX","description":"Emulador de equipos PC basado en QEMU para dispositivos Android.","category":"games","platforms":["Android"],"publisher":"AtDev","repository":"https://github.com/Reaccionador2Jeje/QORVEX","releases":"https://github.com/Reaccionador2Jeje/QORVEX/releases","iconText":"Q","color":"#30264f","iconColor":"#c2aaff"},
+    {"id":"nexora","name":"NEXORA OS","description":"Distribución Linux de AtDev para equipos de distintas capacidades.","category":"system","platforms":["Linux"],"publisher":"AtDev","repository":"https://github.com/Reaccionador2Jeje/NEXORA-OS","releases":"https://github.com/Reaccionador2Jeje/NEXORA-OS/releases","iconText":"X","color":"#25334d","iconColor":"#9cbcff"},
+    {"id":"astral","name":"ASTRAL Linux","description":"Distribución Linux con una experiencia de escritorio inspirada en distintas épocas de la informática.","category":"system","platforms":["Linux"],"publisher":"AtDev","repository":"https://github.com/Reaccionador2Jeje/ASTRAL","releases":"https://github.com/Reaccionador2Jeje/ASTRAL/releases","iconText":"A","color":"#41304f","iconColor":"#e0b5ff"}
+  ]
+}
