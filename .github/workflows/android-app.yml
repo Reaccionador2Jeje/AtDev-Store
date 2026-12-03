@@ -3,6 +3,8 @@ name: AtDev Store Android
 on:
   push:
     branches: [main]
+    tags:
+      - "atdev-store-android-v*"
     paths:
       - "android/**"
       - ".github/workflows/android-app.yml"
@@ -10,9 +12,6 @@ on:
     paths:
       - "android/**"
       - ".github/workflows/android-app.yml"
-  push:
-    tags:
-      - "atdev-store-android-v*"
   workflow_dispatch:
 
 permissions:
