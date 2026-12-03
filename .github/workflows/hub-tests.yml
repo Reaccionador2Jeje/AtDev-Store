@@ -1,0 +1,29 @@
+name: Hub API tests
+
+on:
+  push:
+    paths:
+      - "hub/**"
+  pull_request:
+    paths:
+      - "hub/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile Hub
+        run: python -m py_compile hub/server.py hub/test_api.py
+      - name: Run API tests
+        working-directory: hub
+        run: python -m unittest -v test_api.py
