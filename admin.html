@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10131d">
+  <meta name="description" content="Panel de administración Git de AtDev Store.">
+  <title>Git Admin · AtDev Store</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-mark">A</span>AtDev <b>Store</b></a>
+    <nav><a href="./#explore">Catálogo</a><a href="https://github.com/Reaccionador2Jeje/AtDev-Store" target="_blank" rel="noopener">Repositorio ↗</a></nav>
+    <a class="publish" href="./">Volver a la tienda</a>
+  </header>
+  <main class="admin-main">
+    <section class="admin-intro">
+      <span class="eyebrow">ATDEV STORE · GIT ADMIN</span>
+      <h1>Administrador de <em>publicaciones.</em></h1>
+      <p>Gestiona las fichas del catálogo y publica los cambios directamente en la rama main de AtDev-Store.</p>
+    </section>
+    <section class="admin-panel">
+      <h2>1. Conectar GitHub</h2>
+      <p class="admin-help">Crea un Fine-grained personal access token limitado al repositorio <code>AtDev-Store</code> con permiso <b>Contents: Read and write</b>. No necesita permisos de Actions, administración ni otros repositorios.</p>
+      <p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Crear token limitado en GitHub ↗</a></p>
+      <label class="admin-label" for="github-token">Token de GitHub</label>
+      <div class="token-row"><input id="github-token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" aria-label="Token de GitHub"><button id="connect" class="admin-button">Conectar</button></div>
+      <p id="connection" class="admin-status" role="status">Sin conexión. El token solo se mantiene en memoria durante esta sesión y se envía directamente a api.github.com.</p>
+    </section>
+    <section class="admin-panel">
+      <div class="admin-heading"><div><h2>2. Catálogo</h2><p class="admin-help">Las publicaciones se guardan en catalog/apps.json mediante un commit de Git.</p></div><button id="new-entry" class="admin-button secondary" disabled>Nueva publicación</button></div>
+      <div id="entries" class="admin-entries"><p class="muted">Conecta GitHub para cargar el catálogo.</p></div>
+    </section>
+    <section class="admin-panel" id="editor-panel" hidden>
+      <div class="admin-heading"><h2 id="editor-title">Nueva publicación</h2><button id="cancel-edit" class="admin-button secondary">Cancelar</button></div>
+      <form id="app-form" class="admin-form">
+        <label>ID único<input name="id" required pattern="[a-z0-9][a-z0-9-]{1,48}" placeholder="mi-aplicacion"></label>
+        <label>Nombre<input name="name" required maxlength="100"></label>
+        <label class="wide">Descripción<textarea name="description" required rows="3" maxlength="500"></textarea></label>
+        <label>Categoría<select name="category"><option value="system">Sistema</option><option value="development">Desarrollo</option><option value="games">Juegos</option><option value="productivity">Productividad</option><option value="multimedia">Multimedia</option><option value="other">Otros</option></select></label>
+        <label>Plataformas (separadas por coma)<input name="platforms" required placeholder="Linux, Android"></label>
+        <label>Repositorio HTTPS<input name="repository" type="url" placeholder="https://github.com/…"></label>
+        <label>Descargas / Releases HTTPS<input name="releases" type="url" placeholder="https://github.com/…/releases"></label>
+        <label>Página web HTTPS<input name="homepage" type="url" placeholder="https://…"></label>
+        <label>Versión<input name="version" placeholder="0.1.0"></label>
+        <label>Licencia<input name="license" placeholder="MIT, GPL-3.0…"></label>
+        <label>Editor / Publisher<input name="publisher" value="AtDev"></label>
+        <label>Letra del icono<input name="iconText" maxlength="3" placeholder="A"></label>
+        <label>Color del icono<input name="color" type="text" placeholder="#25334d"></label>
+        <label>Color del símbolo<input name="iconColor" type="text" placeholder="#9cbcff"></label>
+        <label class="wide">Componentes adicionales (JSON opcional)<textarea name="components" rows="3" placeholder='[{"name":"NEXORA Runtime","status":"in-development"},{"name":"NPK","status":"in-development"}]'></textarea></label>
+        <div class="admin-actions wide"><button class="admin-button" type="submit" id="save-entry">Publicar commit</button><button class="admin-button danger" type="button" id="delete-entry" hidden>Retirar del catálogo</button></div>
+      </form>
+      <p id="editor-status" class="admin-status" role="status"></p>
+    </section>
+    <p class="admin-security">Este panel solo modifica metadatos del catálogo. No sube ni ejecuta instaladores. Los paquetes deben publicarse en Releases o en un repositorio de paquetes verificable.</p>
+  </main>
+  <footer><a class="brand" href="./"><span class="brand-mark">A</span>AtDev <b>Store</b></a><span>Git Admin · Cambios auditables en GitHub</span></footer>
+</body>
+</html>
