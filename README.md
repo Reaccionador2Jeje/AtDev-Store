@@ -2,6 +2,10 @@
 
 Official open-source application and game store for AtDev projects and independent developers.
 
+## Website
+
+The public storefront is deployed automatically with GitHub Pages: https://reaccionador2jeje.github.io/AtDev-Store/ . Every push to `main` that changes the website or catalog triggers a deployment. The site is static and free to host; the Hub API remains a separate service.
+
 ## Current implementation
 
 - Responsive web storefront with search, category filters, and application details
