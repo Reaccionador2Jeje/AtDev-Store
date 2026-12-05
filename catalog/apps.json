@@ -1,75 +1,87 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "apps": [
     {
-      "id": "nelroot",
-      "name": "NELRoot",
-      "description": "Runtime Linux rootless e independiente para dispositivos Android y Linux.",
-      "category": "system",
+      "id": "nexora-mobile",
+      "name": "NEXORA",
+      "description": "Aplicación Android de terminal TTY con NEXORA Mobile Runtime (NMR), espacio de trabajo privado y gestor local NPK.",
+      "category": "development",
       "platforms": [
-        "Android",
-        "Linux"
+        "Android"
       ],
       "publisher": "AtDev",
-      "repository": "https://github.com/Reaccionador2Jeje/NELRoot",
-      "releases": "https://github.com/Reaccionador2Jeje/NELRoot/releases",
+      "repository": "https://github.com/Reaccionador2Jeje/NEXORA",
+      "releases": "https://github.com/Reaccionador2Jeje/NEXORA/releases",
+      "version": "0.4.0",
+      "status": "in-development",
+      "productType": "android-app",
       "iconText": "N",
       "color": "#173b45",
       "iconColor": "#72dfd1"
     },
     {
-      "id": "joynexa",
-      "name": "Joynexa",
-      "description": "Ecosistema multiplataforma de aplicaciones, herramientas y experiencias.",
-      "category": "productivity",
-      "platforms": [
-        "Windows",
-        "Linux",
-        "Android"
-      ],
-      "publisher": "AtDev",
-      "repository": "https://github.com/Reaccionador2Jeje/Joynexa",
-      "releases": "https://github.com/Reaccionador2Jeje/Joynexa/releases",
-      "iconText": "J",
-      "color": "#1c3454",
-      "iconColor": "#83bdff"
-    },
-    {
-      "id": "memingo",
-      "name": "Memingo",
-      "description": "Proyecto de memes y creatividad con herramientas para crear y compartir contenido.",
-      "category": "multimedia",
+      "id": "distroboxer",
+      "name": "DistroBoxer",
+      "description": "Gestor de entornos de distribuciones Linux con aplicación Android nativa y clientes de escritorio.",
+      "category": "system",
       "platforms": [
         "Android",
-        "Web"
+        "Linux",
+        "Windows"
       ],
       "publisher": "AtDev",
-      "repository": "https://github.com/Reaccionador2Jeje/Memingo",
-      "releases": "https://github.com/Reaccionador2Jeje/Memingo/releases",
-      "iconText": "M",
-      "color": "#45301d",
-      "iconColor": "#ffc77b"
+      "repository": "https://github.com/Reaccionador2Jeje/DistroBoxer",
+      "releases": "https://github.com/Reaccionador2Jeje/DistroBoxer/releases",
+      "version": "En desarrollo",
+      "status": "in-development",
+      "productType": "android-app",
+      "iconText": "D",
+      "color": "#253b52",
+      "iconColor": "#9ac8ff"
     },
     {
       "id": "qorvex",
       "name": "QORVEX",
-      "description": "Emulador de equipos PC basado en QEMU para dispositivos Android.",
-      "category": "games",
+      "description": "Gestor de máquinas virtuales Android basado en QEMU, con perfiles ARM64, discos virtuales y consola serial.",
+      "category": "system",
       "platforms": [
         "Android"
       ],
       "publisher": "AtDev",
       "repository": "https://github.com/Reaccionador2Jeje/QORVEX",
       "releases": "https://github.com/Reaccionador2Jeje/QORVEX/releases",
+      "version": "En desarrollo",
+      "status": "in-development",
+      "productType": "android-app",
       "iconText": "Q",
       "color": "#30264f",
       "iconColor": "#c2aaff"
     },
     {
-      "id": "nexora",
+      "id": "memingo-ide",
+      "name": "Memingo IDE",
+      "description": "Entorno de desarrollo de Memingo para escritorio y Android; incluye compilación Android mediante Capacitor.",
+      "category": "development",
+      "platforms": [
+        "Android",
+        "Linux",
+        "Windows"
+      ],
+      "publisher": "AtDev",
+      "repository": "https://github.com/Reaccionador2Jeje/Memingo-IDE",
+      "releases": "https://github.com/Reaccionador2Jeje/Memingo-IDE/releases",
+      "version": "En desarrollo",
+      "status": "android-build-supported",
+      "productType": "android-app",
+      "iconText": "M",
+      "color": "#45301d",
+      "iconColor": "#ffc77b"
+    },
+    {
+      "id": "nexora-os",
       "name": "NEXORA OS",
-      "description": "Distribución Debian de AtDev en evolución hacia una experiencia TTY pura, con NEXORA Runtime y el gestor de paquetes NPK en desarrollo.",
+      "description": "Distribución Linux de AtDev basada en Debian 13, con edición de escritorio KDE Plasma en desarrollo.",
       "category": "system",
       "platforms": [
         "Linux"
@@ -77,36 +89,174 @@
       "publisher": "AtDev",
       "repository": "https://github.com/Reaccionador2Jeje/NEXORA-OS",
       "releases": "https://github.com/Reaccionador2Jeje/NEXORA-OS/releases",
+      "version": "En desarrollo",
+      "status": "early-development",
+      "productType": "operating-system",
       "iconText": "X",
       "color": "#25334d",
-      "iconColor": "#9cbcff",
-      "components": [
-        {
-          "name": "NEXORA Runtime",
-          "status": "in-development"
-        },
-        {
-          "name": "NPK",
-          "status": "in-development"
-        }
-      ],
-      "version": "En desarrollo",
-      "license": "GPL-3.0"
+      "iconColor": "#9cbcff"
     },
     {
-      "id": "astral",
+      "id": "astral-linux",
       "name": "ASTRAL Linux",
-      "description": "Distribución Linux con una experiencia de escritorio inspirada en distintas épocas de la informática.",
+      "description": "Distribución Linux de computación clásica y moderna, con perfiles de escritorio e instalador en desarrollo.",
       "category": "system",
       "platforms": [
         "Linux"
       ],
       "publisher": "AtDev",
-      "repository": "https://github.com/Reaccionador2Jeje/ASTRAL",
-      "releases": "https://github.com/Reaccionador2Jeje/ASTRAL/releases",
+      "repository": "https://github.com/Reaccionador2Jeje/astral-linux",
+      "releases": "https://github.com/Reaccionador2Jeje/astral-linux/releases",
+      "version": "En desarrollo",
+      "status": "early-development",
+      "productType": "operating-system",
       "iconText": "A",
       "color": "#41304f",
       "iconColor": "#e0b5ff"
+    },
+    {
+      "id": "vantor-linux",
+      "name": "VANTOR Linux",
+      "description": "Distribución Linux independiente construida desde fuentes, con objetivos x86_64 y ARM64 en desarrollo.",
+      "category": "system",
+      "platforms": [
+        "Linux"
+      ],
+      "publisher": "AtDev",
+      "repository": "https://github.com/Reaccionador2Jeje/vantor-linux",
+      "releases": "https://github.com/Reaccionador2Jeje/vantor-linux/releases",
+      "version": "En desarrollo",
+      "status": "in-development",
+      "productType": "operating-system",
+      "iconText": "V",
+      "color": "#263d3b",
+      "iconColor": "#a0dfc7"
+    },
+    {
+      "id": "snakey-linux",
+      "name": "Snakey Linux",
+      "description": "Familia de distribuciones Linux compatibles con Slackware y experiencias de consola; sus imágenes siguen en desarrollo.",
+      "category": "system",
+      "platforms": [
+        "Linux"
+      ],
+      "publisher": "AtDev",
+      "repository": "https://github.com/Reaccionador2Jeje/Snakey-Linux",
+      "releases": "https://github.com/Reaccionador2Jeje/Snakey-Linux/releases",
+      "version": "En desarrollo",
+      "status": "in-development",
+      "productType": "operating-system",
+      "iconText": "S",
+      "color": "#493b25",
+      "iconColor": "#e9c27c"
+    },
+    {
+      "id": "orbis-linux",
+      "name": "ORBIS Linux",
+      "description": "Distribución Debian orientada a exploración geoespacial, datos de la Tierra y visualización científica.",
+      "category": "system",
+      "platforms": [
+        "Linux"
+      ],
+      "publisher": "AtDev",
+      "repository": "https://github.com/Reaccionador2Jeje/ORBIS-Linux",
+      "releases": "https://github.com/Reaccionador2Jeje/ORBIS-Linux/releases",
+      "version": "En desarrollo",
+      "status": "in-development",
+      "productType": "operating-system",
+      "iconText": "O",
+      "color": "#1f4050",
+      "iconColor": "#8ed8e8"
+    },
+    {
+      "id": "turbotux",
+      "name": "TurboTux",
+      "description": "Distribución Debian Live experimental para equipos antiguos, con LXQt, Openbox y una identidad visual de carreras.",
+      "category": "system",
+      "platforms": [
+        "Linux"
+      ],
+      "publisher": "AtDev",
+      "repository": "https://github.com/Reaccionador2Jeje/turbotux",
+      "releases": "https://github.com/Reaccionador2Jeje/turbotux/releases",
+      "version": "Prototipo",
+      "status": "prototype",
+      "productType": "operating-system",
+      "iconText": "T",
+      "color": "#4a2d25",
+      "iconColor": "#ffad79"
+    },
+    {
+      "id": "tubuntu",
+      "name": "Tubuntu",
+      "description": "Distribución basada en Ubuntu con Trinity Desktop Environment (TDE), edición Live e instalador en desarrollo.",
+      "category": "system",
+      "platforms": [
+        "Linux"
+      ],
+      "publisher": "AtDev",
+      "repository": "https://github.com/Reaccionador2Jeje/Tubuntu",
+      "releases": "https://github.com/Reaccionador2Jeje/Tubuntu/releases",
+      "version": "Prototipo",
+      "status": "prototype",
+      "productType": "operating-system",
+      "iconText": "T",
+      "color": "#49304e",
+      "iconColor": "#e0a9ff"
+    },
+    {
+      "id": "zenthra",
+      "name": "Zenthra OS",
+      "description": "Sistema operativo independiente en desarrollo desde sus propios fundamentos: ZentBoot, kernel ZHK y sistema de archivos ZenthraFS.",
+      "category": "system",
+      "platforms": [
+        "Linux"
+      ],
+      "publisher": "AtDev",
+      "repository": "https://github.com/Reaccionador2Jeje/Zenthra",
+      "releases": "https://github.com/Reaccionador2Jeje/Zenthra/releases",
+      "version": "Genesis",
+      "status": "genesis",
+      "productType": "operating-system",
+      "iconText": "Z",
+      "color": "#26304c",
+      "iconColor": "#a9baff"
+    },
+    {
+      "id": "caldrix-linux",
+      "name": "CALDRIX Linux",
+      "description": "Plataforma de sistema basada en Debian Stable con ediciones Desktop, Server y Kiosk para amd64 y arm64.",
+      "category": "system",
+      "platforms": [
+        "Linux"
+      ],
+      "publisher": "AtDev",
+      "repository": "https://github.com/Reaccionador2Jeje/CALDRIX-Linux",
+      "releases": "https://github.com/Reaccionador2Jeje/CALDRIX-Linux/releases",
+      "version": "Scaffold inicial",
+      "status": "initial-scaffold",
+      "productType": "operating-system",
+      "iconText": "C",
+      "color": "#303d4e",
+      "iconColor": "#a9d1f5"
+    },
+    {
+      "id": "kivora-tv",
+      "name": "KIVORA TV",
+      "description": "Plataforma de televisión inteligente con interfaz controlada por mando, servicios modulares y base Linux; todavía no es una imagen arrancable.",
+      "category": "system",
+      "platforms": [
+        "Linux"
+      ],
+      "publisher": "AtDev",
+      "repository": "https://github.com/Reaccionador2Jeje/Kivora-TV",
+      "releases": "https://github.com/Reaccionador2Jeje/Kivora-TV/releases",
+      "version": "Early foundation",
+      "status": "not-yet-bootable",
+      "productType": "operating-system",
+      "iconText": "K",
+      "color": "#173c43",
+      "iconColor": "#83ded0"
     }
   ]
 }
