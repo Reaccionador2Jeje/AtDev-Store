@@ -5,7 +5,7 @@ Native Android client for AtDev Store. Package: `dev.atdev.store`.
 ## Features
 
 - Native Android interface and application catalog.
-- Lists binary files attached to public project releases directly inside each product card.
+- Lists binary files attached to public project releases and supported binary files committed to project repositories directly inside each product card.
 - Downloads APK, ISO, IMG and other published assets through Android DownloadManager into the device Downloads folder; it does not open the GitHub Releases page.
 - Opens project release pages and source repositories.
 - Sign-in through AtDev Accounts using OpenID Connect Authorization Code + PKCE.
