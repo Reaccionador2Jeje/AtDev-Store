@@ -327,7 +327,7 @@ class MainActivity : Activity() {
                     val node = tree.optJSONObject(i) ?: continue
                     val path = node.optString("path", "")
                     val size = node.optLong("size", 0)
-                    if (node.optString("type") != "blob" || !binaryFile.containsMatchIn(path) || size < 256 || size > 100L * 1024L * 1024L) continue
+                    if (node.optString("type") != "blob" || !binaryFile.containsMatchIn(path) || size < 128 || size > 100L * 1024L * 1024L) continue
                     val encodedPath = path.split("/").joinToString("/") { Uri.encode(it) }
                     val rawUrl = "https://raw.githubusercontent.com/$repository/$encodedBranch/$encodedPath"
                     assets.add(
