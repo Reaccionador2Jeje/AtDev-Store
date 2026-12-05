@@ -317,6 +317,26 @@ class MainActivity : Activity() {
                         )
                     }
                 }
+                val metadata = JSONObject(httpGet("https://api.github.com/repos/$repository"))
+                val branch = metadata.optString("default_branch", "main")
+                val encodedBranch = URLEncoder.encode(branch, "UTF-8")
+                val tree = JSONObject(httpGet("https://api.github.com/repos/$repository/git/trees/$encodedBranch?recursive=1"))
+                    .optJSONArray("tree") ?: JSONArray()
+                val binaryFile = Regex("(?i)\\.(apk|aab|iso|img|zip|tar|gz|xz|zst|deb|rpm|exe|msi|npk|qcow2|squashfs|bin)$")
+                for (i in 0 until tree.length()) {
+                    val node = tree.optJSONObject(i) ?: continue
+                    val path = node.optString("path", "")
+                    val size = node.optLong("size", 0)
+                    if (node.optString("type") != "blob" || !binaryFile.containsMatchIn(path) || size < 256 || size > 100L * 1024L * 1024L) continue
+                    val encodedPath = path.split("/").joinToString("/") { Uri.encode(it) }
+                    val rawUrl = "https://raw.githubusercontent.com/$repository/$encodedBranch/$encodedPath"
+                    assets.add(
+                        JSONObject().put("name", path.substringAfterLast('/'))
+                            .put("url", rawUrl)
+                            .put("size", size)
+                            .put("release", "Archivo del repositorio")
+                    )
+                }
                 runOnUiThread {
                     target.removeAllViews()
                     if (assets.isEmpty()) {
