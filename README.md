@@ -18,7 +18,8 @@ The public storefront is deployed automatically with GitHub Pages: https://reacc
 - GitHub Actions validation on catalog changes and pull requests
 - SQLite-backed AtDev Store Hub API with authenticated metadata administration
 - Git Admin web panel for catalog CRUD and direct GitHub commits (fine-grained token held in memory only)
-- NEXORA OS catalog entry with NEXORA Runtime and NPK development components
+- Curated ecosystem catalog covering 4 Android applications and 10 operating-system projects
+- Product type and development status metadata for each ecosystem listing
 - Optional storefront integration with the Hub API and automatic static-catalog fallback
 - Automated Hub API tests
 - Contribution guide for community listings
@@ -43,7 +44,7 @@ Open `admin.html` on the deployed site to manage catalog entries. Create a GitHu
 
 ## Catalog format
 
-Edit `catalog/apps.json` using schema version 1. Each app requires a unique lowercase kebab-case `id`, `name`, `description`, a supported `category`, and at least one supported `platform`. Project links must use HTTPS.
+Edit `catalog/apps.json` using schema version 1. Each entry requires a unique lowercase kebab-case `id`, `name`, `description`, a supported `category`, and at least one supported `platform`. Project links must use HTTPS. The curated AtDev ecosystem catalog currently includes native Android application projects and operating-system projects; command-line tools that merely run in Termux and web-only services are not classified as Android apps. Development status is shown honestly in each entry.
 
 ## Architecture roadmap
 
