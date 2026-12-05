@@ -269,14 +269,16 @@ class MainActivity : Activity() {
                 val slug = repositoryUrl.removePrefix("https://github.com/").trimEnd('/').substringBefore('/')
                     .let { owner -> owner + "/" + repositoryUrl.removePrefix("https://github.com/$owner/").substringBefore('/') }
                 val downloadArea = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-                actions.addView(button("Buscar archivos descargables") {
-                    it.isEnabled = false
-                    it.text = "Buscando archivos…"
+                lateinit var searchButton: Button
+                searchButton = button("Buscar archivos descargables") {
+                    searchButton.isEnabled = false
+                    searchButton.text = "Buscando archivos…"
                     loadReleaseAssets(slug, downloadArea) {
-                        it.isEnabled = true
-                        it.text = "Actualizar archivos"
+                        searchButton.isEnabled = true
+                        searchButton.text = "Actualizar archivos"
                     }
-                })
+                }
+                actions.addView(searchButton)
                 actions.addView(downloadArea)
             }
             if (repositoryUrl.startsWith("https://")) {
