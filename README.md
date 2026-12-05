@@ -62,3 +62,19 @@ The current catalog is metadata and links to project release pages. The Hub stor
 ## License
 
 MIT
+
+
+## Descargas desde la tienda
+
+Las fichas de producto consultan las últimas publicaciones públicas de cada repositorio
+AtDev mediante la API de GitHub y presentan los archivos binarios adjuntos (por ejemplo,
+APK, ISO, IMG o paquetes) como descargas dentro de AtDev Store. El usuario inicia la
+descarga desde la ficha del producto; no necesita abrir GitHub Releases ni GitHub Actions.
+Los archivos se sirven desde el alojamiento público de los artefactos del repositorio,
+por lo que esta versión no duplica ni almacena los binarios en el servidor de AtDev Store.
+
+Solo aparecerán archivos que el proyecto haya publicado como assets de una versión.
+Los proyectos sin assets binarios mostrarán un mensaje informativo. GitHub Actions no se
+usa como destino de descarga: los artefactos efímeros de Actions no se consideran
+publicaciones de software. Para distribuir instaladores estables, cada proyecto debe
+adjuntar sus archivos a una publicación pública de versión.
