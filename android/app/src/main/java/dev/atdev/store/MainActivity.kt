@@ -1,6 +1,7 @@
 package dev.atdev.store
 
 import android.app.Activity
+import android.app.DownloadManager
 import android.app.PendingIntent
 import android.content.Intent
 import android.graphics.Color
@@ -8,6 +9,7 @@ import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.net.Uri
 import android.os.Bundle
+import android.os.Environment
 import android.view.Gravity
 import android.view.View
 import android.widget.Button
@@ -259,19 +261,26 @@ class MainActivity : Activity() {
                 setPadding(0, dp(5), 0, dp(8))
             })
             card.addView(text(app.optJSONArray("platforms").toDisplayString(), 11f, Color.rgb(121, 225, 210), true))
-            val releaseUrl = app.optString("releases", "")
             val repositoryUrl = app.optString("repository", "")
             val actions = LinearLayout(this).apply {
-                orientation = LinearLayout.HORIZONTAL
-                gravity = Gravity.END
+                orientation = LinearLayout.VERTICAL
             }
-            if (releaseUrl.startsWith("https://")) {
-                actions.addView(button("Descargas ↗") {
-                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(releaseUrl)))
+            if (repositoryUrl.startsWith("https://github.com/")) {
+                val slug = repositoryUrl.removePrefix("https://github.com/").trimEnd('/').substringBefore('/')
+                    .let { owner -> owner + "/" + repositoryUrl.removePrefix("https://github.com/$owner/").substringBefore('/') }
+                val downloadArea = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+                actions.addView(button("Buscar archivos descargables") {
+                    it.isEnabled = false
+                    it.text = "Buscando archivos…"
+                    loadReleaseAssets(slug, downloadArea) {
+                        it.isEnabled = true
+                        it.text = "Actualizar archivos"
+                    }
                 })
+                actions.addView(downloadArea)
             }
             if (repositoryUrl.startsWith("https://")) {
-                actions.addView(button("Código ↗") {
+                actions.addView(button("Código fuente ↗") {
                     startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(repositoryUrl)))
                 })
             }
@@ -282,6 +291,85 @@ class MainActivity : Activity() {
             ).apply { bottomMargin = dp(12) }
             appsContainer.addView(card, params)
         }
+    }
+
+    private fun loadReleaseAssets(repository: String, target: LinearLayout, finished: () -> Unit) {
+        target.removeAllViews()
+        target.addView(text("Consultando archivos publicados…", 12f, Color.LTGRAY, false))
+        io.execute {
+            try {
+                val releases = JSONArray(httpGet("https://api.github.com/repos/$repository/releases?per_page=10"))
+                val assets = mutableListOf<JSONObject>()
+                for (i in 0 until releases.length()) {
+                    val release = releases.optJSONObject(i) ?: continue
+                    val releaseAssets = release.optJSONArray("assets") ?: JSONArray()
+                    for (j in 0 until releaseAssets.length()) {
+                        val asset = releaseAssets.optJSONObject(j) ?: continue
+                        val name = asset.optString("name", "")
+                        val downloadUrl = asset.optString("browser_download_url", "")
+                        if (name.isNotBlank() && downloadUrl.startsWith("https://")) assets.add(
+                            JSONObject().put("name", name)
+                                .put("url", downloadUrl)
+                                .put("size", asset.optLong("size", 0))
+                                .put("release", release.optString("name", release.optString("tag_name", "Release")))
+                        )
+                    }
+                }
+                runOnUiThread {
+                    target.removeAllViews()
+                    if (assets.isEmpty()) {
+                        target.addView(text("Todavía no hay APK, ISO u otros archivos binarios publicados para este proyecto.", 12f, Color.rgb(185, 197, 215), false))
+                    } else {
+                        assets.forEach { asset ->
+                            val name = asset.optString("name")
+                            val size = formatDownloadSize(asset.optLong("size"))
+                            val releaseName = asset.optString("release")
+                            target.addView(text("$name · $size · $releaseName", 12f, Color.WHITE, true))
+                            target.addView(button("↓ Descargar archivo") {
+                                enqueueDownload(asset.optString("url"), name)
+                            })
+                        }
+                    }
+                    finished()
+                }
+            } catch (_: Exception) {
+                runOnUiThread {
+                    target.removeAllViews()
+                    target.addView(text("No se pudieron consultar los archivos. Comprueba tu conexión e inténtalo de nuevo.", 12f, Color.rgb(255, 180, 150), false))
+                    finished()
+                }
+            }
+        }
+    }
+
+    private fun enqueueDownload(address: String, fileName: String) {
+        try {
+            val request = DownloadManager.Request(Uri.parse(address)).apply {
+                setTitle(fileName)
+                setDescription("Descargando desde AtDev Store")
+                setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+                setAllowedOverMetered(true)
+                setAllowedOverRoaming(false)
+                setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, fileName)
+            }
+            val manager = getSystemService(DOWNLOAD_SERVICE) as DownloadManager
+            manager.enqueue(request)
+            statusText.text = "Descarga iniciada: $fileName. Puedes seguirla en las notificaciones."
+        } catch (_: Exception) {
+            statusText.text = "No se pudo iniciar la descarga de $fileName."
+        }
+    }
+
+    private fun formatDownloadSize(bytes: Long): String {
+        if (bytes <= 0) return "tamaño desconocido"
+        val units = arrayOf("B", "KB", "MB", "GB")
+        var value = bytes.toDouble()
+        var unit = 0
+        while (value >= 1024 && unit < units.lastIndex) {
+            value /= 1024
+            unit++
+        }
+        return String.format(java.util.Locale.ROOT, "%.1f %s", value, units[unit])
     }
 
     private fun JSONArray?.toDisplayString(): String {
