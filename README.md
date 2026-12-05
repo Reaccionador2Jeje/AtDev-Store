@@ -73,8 +73,10 @@ descarga desde la ficha del producto; no necesita abrir GitHub Releases ni GitHu
 Los archivos se sirven desde el alojamiento público de los artefactos del repositorio,
 por lo que esta versión no duplica ni almacena los binarios en el servidor de AtDev Store.
 
-Solo aparecerán archivos que el proyecto haya publicado como assets de una versión.
-Los proyectos sin assets binarios mostrarán un mensaje informativo. GitHub Actions no se
+Se consultan los assets de las últimas diez versiones y archivos del repositorio con
+extensiones de distribución reconocidas (APK, AAB, ISO, IMG, NPK, paquetes y formatos
+retro compatibles). Los archivos Git individuales de más de 100 MiB no se ofrecen desde
+el árbol del repositorio. Los proyectos sin binarios mostrarán un mensaje informativo. GitHub Actions no se
 usa como destino de descarga: los artefactos efímeros de Actions no se consideran
 publicaciones de software. Para distribuir instaladores estables, cada proyecto debe
 adjuntar sus archivos a una publicación pública de versión.
