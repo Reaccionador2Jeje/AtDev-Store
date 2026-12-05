@@ -322,7 +322,7 @@ class MainActivity : Activity() {
                 val encodedBranch = URLEncoder.encode(branch, "UTF-8")
                 val tree = JSONObject(httpGet("https://api.github.com/repos/$repository/git/trees/$encodedBranch?recursive=1"))
                     .optJSONArray("tree") ?: JSONArray()
-                val binaryFile = Regex("(?i)\\.(apk|aab|iso|img|zip|tar|gz|xz|zst|deb|rpm|exe|msi|npk|qcow2|squashfs|bin)$")
+                val binaryFile = Regex("(?i)\\.(apk|aab|iso|img|zip|tar|gz|xz|zst|deb|rpm|exe|msi|npk|qcow2|squashfs|bin|pbp|nes|gba|gbc|nds|sfc|n64|z64)$")
                 for (i in 0 until tree.length()) {
                     val node = tree.optJSONObject(i) ?: continue
                     val path = node.optString("path", "")
