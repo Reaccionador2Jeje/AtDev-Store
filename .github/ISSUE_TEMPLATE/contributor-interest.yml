@@ -1,0 +1,66 @@
+name: "Contributor interest (when recruitment opens)"
+description: "Use only after the official AtDev Contributors call is announced."
+title: "[Contributor interest]: "
+labels: ["community", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Recruitment is not currently open.** Do not submit this form until an official call is published.
+        
+        This issue will be public. Do not include your full name, email, phone number, address, age, school, identity documents, passwords or other private information. A GitHub username and public project links are enough. Submissions will be reviewed with appropriate adult moderation.
+  - type: input
+    id: github
+    attributes:
+      label: GitHub username
+      description: Your public GitHub handle only.
+      placeholder: "@username"
+    validations:
+      required: true
+  - type: dropdown
+    id: division
+    attributes:
+      label: Area of interest
+      options:
+        - Coordination
+        - AtDev Software
+        - AtDev Infrastructure
+        - AtDev Interactive
+        - AtDev Digital
+        - Research & Development
+        - More than one area
+    validations:
+      required: true
+  - type: textarea
+    id: skills
+    attributes:
+      label: Skills and interests
+      description: What would you like to learn or contribute? Do not include private information.
+      placeholder: "I am interested in..."
+    validations:
+      required: true
+  - type: input
+    id: portfolio
+    attributes:
+      label: Public portfolio or project link (optional)
+      description: Link to work you are comfortable sharing publicly.
+      placeholder: "https://github.com/..."
+    validations:
+      required: false
+  - type: textarea
+    id: availability
+    attributes:
+      label: Optional availability
+      description: A rough estimate only. There are no required hours or quotas.
+      placeholder: "I can contribute occasionally..."
+    validations:
+      required: false
+  - type: checkboxes
+    id: acknowledgements
+    attributes:
+      label: Acknowledgements
+      options:
+        - label: I understand that this is a voluntary community program, not a job offer, and that this issue is public.
+          required: true
+        - label: I have not included private contact details or sensitive personal information.
+          required: true
