@@ -23,6 +23,10 @@ AtDev está preparando la primera generación de **AtDev Contributors**, un prog
 
 Personas interesadas en aprender, compartir conocimientos y colaborar respetuosamente. No es necesario ser experto: se priorizarán tareas pequeñas y adecuadas a la experiencia de cada persona.
 
+### Modalidad de trabajo
+
+AtDev es un equipo **100% remoto y online**, distribuido por Chile y Latinoamérica. No hay oficinas ni se requiere asistir a reuniones presenciales. La coordinación será asíncrona por defecto, sin horarios fijos; cualquier reunión online será opcional y acordada con anticipación.
+
 ### Cómo será la participación
 
 - Voluntaria y sin remuneración prometida.
@@ -40,6 +44,7 @@ El canal y el formulario se anunciarán aquí cuando la convocatoria esté ofici
 
 - [ ] Una persona adulta responsable acepta supervisar moderación y comunicaciones.
 - [ ] Se revisan las reglas de privacidad y seguridad.
+- [ ] Los canales online, la coordinación asíncrona y las pautas para reuniones opcionales están definidos.
 - [ ] Cada proyecto participante tiene README, licencia y guía de contribución actualizados.
 - [ ] Se definen tareas iniciales aptas para nuevos colaboradores.
 - [ ] Se define cómo reconocer autoría y gestionar contribuciones.
