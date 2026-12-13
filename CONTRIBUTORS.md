@@ -15,6 +15,16 @@ Target: 5–10 contributors. This is an initial planning target, not a quota or 
 - AtDev Digital: platforms, communities, content and accessibility.
 - Research & Development: prototypes, research and technology evaluation.
 
+## Remote-first operation
+
+AtDev Contributors operates **100% online and remotely**, with a focus on Chile and the wider Latin American region. There are no physical offices and no requirement to attend in-person meetings.
+
+- Work is asynchronous by default; contributors can participate from their own location.
+- There are no fixed daily schedules or mandatory meeting attendance.
+- Project decisions, task status and technical discussions should be documented in the relevant repository or approved online channel.
+- Any optional online meeting should be scheduled considerately across time zones and should have an accessible written summary.
+- Do not publish home addresses, personal phone numbers, school or workplace details, live location, or private travel information.
+
 ## Participation principles
 
 1. Participation is voluntary. There are no mandatory hours, quotas or penalties for pausing or leaving.
