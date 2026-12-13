@@ -16,7 +16,7 @@ The root page introduces AtDev, its divisions, selected projects, working princi
 
 The original AtDev Store remains available at `store.html`. Existing catalog, search, filters, product details, release downloads, publisher CLI, Git Admin and Hub API integrations are retained.
 
-## Run locally
+## AtDev Contributors\n\nThe volunteer contributor program is documented in `CONTRIBUTORS.md`. Its public information page is `team.html`. Recruitment is currently in preparation and is not open until adult moderation, privacy-conscious contact and project contribution rules are ready.\n\n## Run locally
 
 From the repository root:
 
